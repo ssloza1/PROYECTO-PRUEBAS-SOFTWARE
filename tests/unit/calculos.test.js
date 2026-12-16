@@ -18,7 +18,7 @@ describe('Pruebas Unitarias - Módulo de Cálculos Comerciales', () => {
       expect(redondear(15.554)).toBe(15.55);
     });
 
-    test('CP-CALC-003: Debe lanzar TypeError si el valor no es un número', () => {
+    test('CP-CALC-003: Debe lanzar TypeError si el valor no es un número', () => {+
       expect(() => redondear('texto')).toThrow(TypeError);
       expect(() => redondear(NaN)).toThrow(TypeError);
     });
@@ -134,8 +134,8 @@ describe('Pruebas Unitarias - Módulo de Cálculos Comerciales', () => {
       ]; // subtotal = 64.00
 
       const resultado = calcularTotalesVenta(items, {
-        porcentajeDescuento: 10, // descuento 6.40 -> base 57.60
-        porcentajeIVA: 15,        // IVA 15% de 57.60 = 8.64 -> total 66.24
+        porcentajeDescuento: 10, 
+        porcentajeIVA: 15,        
       });
 
       expect(resultado.subtotal).toBe(64.00);

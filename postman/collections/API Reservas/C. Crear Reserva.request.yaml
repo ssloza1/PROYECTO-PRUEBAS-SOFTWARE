@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:3000/api/reservas
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fecha\": \"2026-11-26\",\r
+
+    \    \"hora\" : \"20:00\",\r
+
+    \    \"sala\": \"C\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 3000

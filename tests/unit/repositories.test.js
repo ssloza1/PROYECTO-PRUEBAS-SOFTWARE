@@ -8,7 +8,7 @@ const clienteRepo = require('../../src/repositories/clienteRepository');
 const productoRepo = require('../../src/repositories/productoRepository');
 const ventaRepo = require('../../src/repositories/ventaRepository');
 
-/** Cliente de transacción falso, usado para comprobar que se prefiere sobre db cuando se entrega */
+
 function crearClient(rows = []) {
   return { query: jest.fn().mockResolvedValue({ rows }) };
 }

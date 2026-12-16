@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:3000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \   \"correo\": \"esteban.santiago@ejemplo.com\",\r
+
+    \    \"contraseña\": \"esteban123456\"\r
+
+    }\r\n"
+scripts:
+  - type: afterResponse
+    code: "const jsonData = pm.response.json();\r
+
+      pm.environment.set(\"token\", jsonData.token);"
+    language: text/javascript
+order: 2000

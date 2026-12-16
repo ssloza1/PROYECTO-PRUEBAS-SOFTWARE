@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:3000/api/reservas/6b0850f847555ecb768a9305
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 5000
