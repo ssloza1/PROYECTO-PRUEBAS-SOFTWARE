@@ -8,13 +8,15 @@
     "dev": "nodemon src/server.js",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "test": "jest --runInBand --testPathIgnorePatterns tests/integration",
+    "test": "jest --runInBand --testPathIgnorePatterns tests/integration tests/frontend.spec.js",
     "test:unit": "jest tests/unit --runInBand",
     "test:api": "jest tests/api --runInBand",
     "test:integration": "jest tests/integration --runInBand --detectOpenHandles",
     "test:coverage": "jest tests/unit --coverage --runInBand",
     "test:vv": "npm run lint && npm run test:coverage",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed"
   },
   "keywords": [
     "pruebas-de-software",
@@ -40,6 +42,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
     "eslint": "^9.39.5",
     "globals": "^17.13.0",
     "jest": "^29.7.0",

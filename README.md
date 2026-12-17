@@ -159,6 +159,15 @@ Cobertura:
 npm run test:coverage
 ```
 
+Pruebas de frontend con Playwright (instala Chromium una sola vez):
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+La configuración levanta la aplicación en `http://127.0.0.1:3000` sin iniciar una conexión a la base de datos. Las pruebas interceptan la API y usan respuestas simuladas. Para probar otra instancia, define `APP_URL` antes de ejecutar Playwright.
+
 ## Documentación
 
 La documentación del proyecto se encuentra en la carpeta `docs` y cubre:
