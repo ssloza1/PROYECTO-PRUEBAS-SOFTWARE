@@ -1,6 +1,6 @@
 const { defineConfig } = require('@playwright/test');
 
-const port = Number(process.env.FRONTEND_TEST_PORT) || 3000;
+const port = Number(process.env.FRONTEND_TEST_PORT) || 3001;
 const baseURL = process.env.APP_URL || `http://127.0.0.1:${port}`;
 
 module.exports = defineConfig({

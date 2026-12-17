@@ -166,7 +166,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-La configuración levanta la aplicación en `http://127.0.0.1:3000` sin iniciar una conexión a la base de datos. Las pruebas interceptan la API y usan respuestas simuladas. Para probar otra instancia, define `APP_URL` antes de ejecutar Playwright.
+La configuración levanta la aplicación para pruebas en `http://127.0.0.1:3001`, separado del servidor principal en el puerto `3000` y sin iniciar una conexión a la base de datos. Las pruebas interceptan la API y usan respuestas simuladas. Para probar otra instancia, define `APP_URL` antes de ejecutar Playwright.
 
 ## Documentación
 

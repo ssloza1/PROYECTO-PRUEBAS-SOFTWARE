@@ -11,6 +11,7 @@ async function mockApi(page) {
       response = {
         exito: true,
         datos: {
+          
           ventas: { total_ingresos: 0, total_ventas: 0, total_anuladas: 0 },
           inventario: {
             total_productos: 0,

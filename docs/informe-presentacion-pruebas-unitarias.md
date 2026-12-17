@@ -193,7 +193,7 @@ archivos; dentro de cada archivo sí se conserva el orden de declaración.
 
 ### 5.3 Conteo de suites y casos
 
-La carpeta `tests/unit` contiene 13 suites:
+La carpeta `tests/unit` contiene 14 suites:
 
 | Archivo | Casos declarados | Unidad principal |
 |---|---:|---|
@@ -202,6 +202,7 @@ La carpeta `tests/unit` contiene 13 suites:
 | `clienteService.test.js` | 17 | `ClienteService` |
 | `config.db.test.js` | 10 | Pool PostgreSQL |
 | `config.supabase.test.js` | 4 | Cliente Supabase |
+| `controllers.test.js` | 16 | Controladores HTTP |
 | `defectos-conocidos.test.js` | 7 | Defectos documentados |
 | `errorHandler.test.js` | 8 | Middleware de errores |
 | `productoService.ampliado.test.js` | 15 | Casos avanzados de productos |
@@ -210,12 +211,12 @@ La carpeta `tests/unit` contiene 13 suites:
 | `validadores.test.js` | 16 | Validadores de entrada |
 | `ventaService.ampliado.test.js` | 15 | Casos avanzados de ventas |
 | `ventaService.test.js` | 14 | Reglas básicas de ventas |
-| **Total de bloques `test`** | **182** | **13 suites** |
+| **Total de bloques `test`** | **198** | **14 suites** |
 
-El conteo de 182 corresponde a los bloques `test(...)`, `test.each(...)` y
+El conteo de 198 corresponde a los bloques `test(...)`, `test.each(...)` y
 `test.failing(...)` declarados en los archivos. Los casos parametrizados con
 `test.each(...)` se ejecutan varias veces; por eso la ejecución real reportó
-**223 pruebas ejecutadas**, además de que cada caso puede agrupar varias
+**239 pruebas ejecutadas**, además de que cada caso puede agrupar varias
 comprobaciones `expect(...)`.
 
 ## 6. Técnicas de prueba utilizadas
@@ -744,6 +745,32 @@ documentan:
 
 Cuando se corrija un defecto, se debe eliminar `.failing` y dejar la prueba
 como un caso normal de regresión.
+
+## 7.14 `controllers.test.js`
+
+**Archivo de prueba:**
+
+```text
+tests/unit/controllers.test.js
+```
+
+**Archivos de origen:**
+
+```text
+src/controllers/clienteController.js
+src/controllers/productoController.js
+src/controllers/ventaController.js
+src/controllers/dashboardController.js
+```
+
+**Técnica utilizada:** pruebas unitarias con servicios y módulo de base de
+datos simulados.
+
+Se comprueban la transformación de filtros, el formato de las respuestas,
+los códigos HTTP para altas y el reenvío de errores al middleware. El
+controlador del dashboard verifica la combinación de las cuatro consultas
+de métricas. Estas pruebas no levantan Express ni requieren una conexión real
+a Supabase.
 
 ## 8. Diferencia entre pruebas unitarias, API e integración
 
